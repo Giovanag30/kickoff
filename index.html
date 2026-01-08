@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing Inicial - Programa G30</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f172a; /* Azul Marinho Profundo */
+            --secondary-color: #f97316; /* Laranja Vibrante */
+            --secondary-hover: #ea580c; /* Laranja mais escuro para hover */
+            --bg-color: #f1f5f9; /* Cinza claro fundo */
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --border-color: #cbd5e1;
+            --success-color: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+
+        .logo {
+            max-width: 150px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #64748b;
+        }
+
+        /* Card Form */
+        .form-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Sections */
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background-color: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Grid Layout for shorter inputs */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        /* Grid customizado para endereço e fuso horário */
+        .grid-address {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2, .grid-address {
+                grid-template-columns: 1fr;
+            }
+            .form-card {
+                padding: 20px;
+            }
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #fff;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover {
+            background-color: #fff7ed;
+            border-color: var(--secondary-color);
+        }
+
+        .radio-option input {
+            margin-right: 10px;
+            accent-color: var(--secondary-color);
+        }
+
+        /* Button */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 6px rgba(249, 115, 22, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+
+        /* Result Section */
+        .result-container {
+            display: none;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed var(--border-color);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .result-textarea {
+            width: 100%;
+            min-height: 350px;
+            padding: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+            font-size: 1rem;
+            font-weight: 500;
+            background-color: #f8fafc;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .btn-copy {
+            background-color: var(--success-color);
+            color: white;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn-copy:hover {
+            background-color: #059669;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--success-color);
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        .helper-text {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="https://raw.githubusercontent.com/Giovanag30/g30/2197d4a380800ab190306a69b7e09a3674a0c183/g30.jpg" alt="Logo G30" class="logo">
+        <h1>Briefing Inicial - Programa G30</h1>
+        <p>Preencha os dados da loja para gerar o relatório de onboarding.</p>
+    </header>
+
+    <div class="form-card">
+        <form id="briefingForm">
+            
+            <!-- Identificação -->
+            <div class="form-group">
+                <label for="storeName">Nome da Loja / Empresa</label>
+                <input type="text" id="storeName" placeholder="Ex: Multimarcas Veículos" required>
+            </div>
+            
+            <div class="grid-address">
+                <div class="form-group">
+                    <label for="storeAddress">Endereço da Loja (Cidade/Estado)</label>
+                    <input type="text" id="storeAddress" placeholder="Ex: Av. Brasil, 1000 - São Paulo/SP">
+                </div>
+                <div class="form-group">
+                    <label for="isBrasiliaTime">É Horário de Brasília?</label>
+                    <select id="isBrasiliaTime">
+                        <option value="Sim" selected>Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Bloco 1: Estrutura -->
+            <div class="section-title">Estrutura da Loja</div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="hasBranches">1. Tem Filiais?</label>
+                    <select id="hasBranches">
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="storeAge">2. A loja tem quantos anos?</label>
+                    <input type="number" id="storeAge" placeholder="Ex: 5">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="stockCount">3. Quantos carros de estoque?</label>
+                    <input type="number" id="stockCount" placeholder="Ex: 40">
+                </div>
+                <div class="form-group">
+                    <label for="ticketAverage">4. Qual o ticket médio dos carros?</label>
+                    <input type="text" id="ticketAverage" class="money" placeholder="R$ 0,00" oninput="maskCurrency(this)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="consignment">5. Já trabalha com consignado?</label>
+                <select id="consignment">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+            </div>
+
+            <!-- Bloco 2: Vendas -->
+            <div class="section-title">Performance de Vendas</div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="currentSales">6. Média de vendas atual (mês)</label>
+                    <input type="number" id="currentSales" placeholder="Ex: 15">
+                </div>
+                <div class="form-group">
+                    <label for="idealGoal">7. Meta de vendas ideal</label>
+                    <input type="number" id="idealGoal" placeholder="Ex: 30">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="salesSinceG30">8. Vendas desde o mês anterior à entrar na G30</label>
+                <textarea id="salesSinceG30" placeholder="Detalhe os números dos últimos meses..."></textarea>
+                <div class="helper-text">Pode colar dados soltos aqui.</div>
+            </div>
+
+            <!-- Bloco 3: Marketing e Tráfego -->
+            <div class="section-title">Marketing e Tráfego</div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="trafficType">9. Tráfego é terceirizado ou interno?</label>
+                    <select id="trafficType">
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Interno">Interno (Equipe Própria)</option>
+                        <option value="Terceirizado">Terceirizado (Agência/Gestor)</option>
+                        <option value="Não faz">Não faz tráfego pago</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="marketingType">10. Marketing (Geral) é terceirizado ou interno?</label>
+                    <select id="marketingType">
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Interno">Interno</option>
+                        <option value="Terceirizado">Terceirizado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="trafficInvest">11. Quanto investe em tráfego por mês?</label>
+                    <input type="text" id="trafficInvest" class="money" placeholder="R$ 0,00" oninput="maskCurrency(this)">
+                </div>
+                <div class="form-group">
+                    <label for="hasSDR">12. Já tem SDR (Pré-vendas)?</label>
+                    <select id="hasSDR">
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Bloco 4: Equipe e Dores -->
+            <div class="section-title">Equipe e Contexto</div>
+
+            <div class="form-group">
+                <label for="staff">13. Quantos funcionários? Quem faz o que?</label>
+                <textarea id="staff" placeholder="Ex: 2 Vendedores, 1 Gerente, 1 Financeiro..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="painPoint">14. Maior dor do momento?</label>
+                <textarea id="painPoint" placeholder="O que mais atrapalha o crescimento hoje?"></textarea>
+            </div>
+
+            <!-- Preferência de Contato -->
+            <div class="form-group">
+                <label>15. Durante o nosso contato prefere ligação ou mensagem?</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="contactPref" value="Ligação"> Ligação
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="contactPref" value="Mensagem"> Mensagem (WhatsApp)
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="contactPref" value="Tanto faz"> Tanto faz
+                    </label>
+                </div>
+            </div>
+
+            <!-- Tamanho de Camisa -->
+             <div class="form-group">
+                <label for="shirtSize">16. Tamanho de Camisa (Sócio/Dono)</label>
+                <select id="shirtSize">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="P">P</option>
+                    <option value="M">M</option>
+                    <option value="G">G</option>
+                    <option value="GG">GG</option>
+                    <option value="XG">XG</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+
+            <!-- Observações -->
+            <div class="form-group">
+                <label for="observations">Observações Gerais</label>
+                <textarea id="observations" placeholder="Outras informações relevantes..."></textarea>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="generateReport()">Gerar Relatório</button>
+
+            <!-- Área do Resultado -->
+            <div id="resultContainer" class="result-container">
+                <div class="section-title">Relatório Gerado</div>
+                <p class="helper-text" style="margin-bottom: 10px;">Você pode editar o texto abaixo antes de copiar.</p>
+                
+                <textarea id="finalReport" class="result-textarea" readonly></textarea>
+                
+                <button type="button" class="btn-copy" onclick="copyText()">
+                    📋 Copiar Texto para Área de Transferência
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast">✅ Relatório copiado com sucesso!</div>
+
+<script>
+    // Função para mascarar campos de moeda (BRL)
+    function maskCurrency(input) {
+        let value = input.value.replace(/\D/g, "");
+        value = (value / 100).toFixed(2) + "";
+        value = value.replace(".", ",");
+        value = value.replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+        input.value = "R$ " + value;
+    }
+
+    function generateReport() {
+        // Obter valores
+        const storeName = document.getElementById('storeName').value || "Não informado";
+        const storeAddress = document.getElementById('storeAddress').value || "-";
+        const isBrasiliaTime = document.getElementById('isBrasiliaTime').value || "Sim";
+        
+        const hasBranches = document.getElementById('hasBranches').value || "-";
+        const storeAge = document.getElementById('storeAge').value || "-";
+        const stockCount = document.getElementById('stockCount').value || "-";
+        const ticketAverage = document.getElementById('ticketAverage').value || "-";
+        const consignment = document.getElementById('consignment').value || "-";
+        
+        const currentSales = document.getElementById('currentSales').value || "-";
+        const idealGoal = document.getElementById('idealGoal').value || "-";
+        const salesSinceG30 = document.getElementById('salesSinceG30').value || "-";
+        
+        const trafficType = document.getElementById('trafficType').value || "-";
+        const marketingType = document.getElementById('marketingType').value || "-";
+        const trafficInvest = document.getElementById('trafficInvest').value || "-";
+        const hasSDR = document.getElementById('hasSDR').value || "-";
+        
+        const staff = document.getElementById('staff').value || "-";
+        const painPoint = document.getElementById('painPoint').value || "-";
+        
+        const shirtSize = document.getElementById('shirtSize').value || "-";
+        const observations = document.getElementById('observations').value || "Nenhuma";
+        
+        // Obter radio selecionado
+        let contactPref = "-";
+        const contactRadios = document.getElementsByName('contactPref');
+        for(let i = 0; i < contactRadios.length; i++){
+            if(contactRadios[i].checked){
+                contactPref = contactRadios[i].value;
+            }
+        }
+
+        // Validação simples
+        if(document.getElementById('storeName').value === "") {
+            alert("Por favor, preencha pelo menos o Nome da Loja.");
+            return;
+        }
+
+        // Construção do Texto Formatado
+        const reportText = `
+*BRIEFING INICIAL - PROGRAMA G30*
+*Loja:* ${storeName.toUpperCase()}
+*Endereço:* ${storeAddress}
+*Horário de Brasília?* ${isBrasiliaTime}
+----------------------------------
+*1. Tem Filiais?* ${hasBranches}
+*2. Idade da Loja:* ${storeAge} anos
+*3. Estoque:* ${stockCount} carros
+*4. Ticket Médio:* ${ticketAverage}
+*5. Consignado:* ${consignment}
+*6. Vendas Atual:* ${currentSales}
+*7. Meta Ideal:* ${idealGoal}
+*8. Histórico Recente:*
+${salesSinceG30}
+*9. Tráfego:* ${trafficType}
+*10. Marketing:* ${marketingType}
+*11. Investimento Tráfego:* ${trafficInvest}/mês
+*12. Tem SDR?* ${hasSDR}
+*13. Equipe:*
+${staff}
+*14. Maior Dor:* ${painPoint}
+*15. Preferência Contato:* ${contactPref}
+*16. Tamanho de Camisa:* ${shirtSize}
+*Observações:* ${observations}
+----------------------------------
+*Gerado em:* ${new Date().toLocaleDateString('pt-BR')}
+`.trim();
+
+        // Exibir na textarea
+        const resultContainer = document.getElementById('resultContainer');
+        const finalReportArea = document.getElementById('finalReport');
+        
+        finalReportArea.value = reportText;
+        resultContainer.style.display = 'block';
+        
+        // Permitir edição
+        finalReportArea.removeAttribute('readonly'); 
+
+        // Rolar até o resultado
+        resultContainer.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyText() {
+        const copyText = document.getElementById("finalReport");
+        
+        // Selecionar o texto
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); /* Para mobile */
+
+        // Copiar
+        navigator.clipboard.writeText(copyText.value).then(() => {
+            showToast();
+        }).catch(err => {
+            console.error('Erro ao copiar: ', err);
+            document.execCommand("copy"); // Fallback
+            showToast();
+        });
+    }
+
+    function showToast() {
+        const toast = document.getElementById("toast");
+        toast.className = "toast show";
+        setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+    }
+</script>
+
+</body>
+</html>
